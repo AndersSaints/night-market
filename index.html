@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/night-market/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noodles Then Tea: Night Market</title>
+  <meta name="description" content="Set up food stalls on a street of steps. The order decides everything.">
+  <meta name="theme-color" content="#17143A">
+
+  <!-- What a chat shows under an invitation. It needs the full address, so SITE is given when the page is built. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Noodles Then Tea: Night Market">
+  <meta property="og:description" content="Salty food makes thirsty. Put the tea after it.">
+  <meta property="og:image" content="https://anderssaints.github.io/night-market/link.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Noodles Then Tea: Night Market">
+  <link rel="apple-touch-icon" href="icons/touch.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body { margin: 0; background: #17143A }
+    #open { position: fixed; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 5vh;
+      background: radial-gradient(circle at 50% 38%, #4A3A86, #241F56 55%, #17143A); transition: opacity .45s .2s }
+    /* The picture goes before the street, or the game's title would show through it. */
+    #open * { transition: opacity .2s }
+    #open.gone, #open.gone * { opacity: 0 }
+    #open img { width: min(80vw, 56vh); animation: rise 5s ease-in-out infinite }
+    #open i { width: 120px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #FFB23E00, #FFB23E, #FFB23E00) 0/60px 4px repeat-x #FFFFFF20; animation: wait 1.4s linear infinite }
+    @keyframes rise { 50% { transform: translateY(-1.2vh) } }
+    @keyframes wait { to { background-position: 120px 0 } }
+    @media (prefers-reduced-motion) { #open * { animation: none } }
+  </style>
+</head>
+<body>
+  <div id="open"><img src="open.webp" alt="Noodles Then Tea" width="800" height="398" style="height:auto"><i></i></div>
+  <script>
+    addEventListener('flutter-first-frame', () => {
+      const open = document.getElementById('open');
+      open.className = 'gone';
+      open.style.pointerEvents = 'none';
+      setTimeout(() => open.remove(), 700);
+      // The sound engine is a big download, so the first page goes before it.
+      document.body.append(Object.assign(document.createElement('script'), {src: 'assets/packages/flutter_soloud/web/init_soloud.js'}));
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
